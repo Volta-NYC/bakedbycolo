@@ -1,10 +1,21 @@
 import "./globals.css"
-import Navbar from "@/lib/components/navbar"
-import Footer from "@/lib/components/footer"
 
 export const metadata = {
-  title: "Business Name",
-  description: "Short description of the business."
+  metadataBase: new URL("https://bakedbycolo.com"),
+  title: "Baked by Colo · Custom Cakes in Queens, NY",
+  description:
+    "Order custom cakes, cupcakes & chocolate strawberries online. Handmade in Sunnyside, Queens NYC. Pickup & delivery available.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    title: "Baked by Colo · Custom Cakes in Queens, NY",
+    description:
+      "Order custom cakes, cupcakes & chocolate strawberries online. Handmade in Sunnyside, Queens NYC. Pickup & delivery available.",
+    url: "https://bakedbycolo.com",
+    images: ["/logo.png"],
+  },
 }
 
 export default function RootLayout({
@@ -14,13 +25,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1 max-w-6xl mx-auto px-6 py-12">
-          {children}
-        </main>
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
